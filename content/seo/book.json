@@ -1,0 +1,26 @@
+{
+  "title": "Book details — Kagoj Ghor",
+  "description": "Read a little, check the details, and order Bangla and English books from Kagoj Ghor with cash on delivery across Bangladesh.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&h=630&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Book details — Kagoj Ghor",
+    "description": "Bangla and English books, hand-picked in Dhaka. Order on WhatsApp, pay on delivery.",
+    "type": "book"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Book details — Kagoj Ghor",
+    "description": "Read a little, then order on WhatsApp with cash on delivery."
+  },
+  "schema": null,
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FBF7EE\">"
+  ]
+}

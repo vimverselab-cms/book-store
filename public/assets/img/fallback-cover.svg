@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 600" role="img" aria-label="Book cover placeholder">
+  <rect width="420" height="600" fill="#E8553D"/>
+  <rect x="18" y="18" width="384" height="564" fill="none" stroke="#151515" stroke-width="6"/>
+  <rect x="34" y="34" width="352" height="532" fill="none" stroke="#151515" stroke-width="2" stroke-dasharray="8 8"/>
+  <g fill="#FBF7EE">
+    <text x="56" y="100" font-family="Inter, Arial, sans-serif" font-size="16" letter-spacing="5">KAGOJ GHOR</text>
+    <text x="56" y="286" font-family="Georgia, serif" font-size="54" font-weight="bold">A BOOK</text>
+    <text x="56" y="344" font-family="Georgia, serif" font-size="54" font-weight="bold">FOR YOU</text>
+    <text x="56" y="530" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="3">FICTION · DHAKA</text>
+  </g>
+</svg>

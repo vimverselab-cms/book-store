@@ -1,0 +1,47 @@
+{
+  "title": "Policies — Privacy, Terms, Refunds & Delivery | Kagoj Ghor",
+  "description": "Kagoj Ghor store policies: privacy, terms of service, refunds and returns, and delivery across Bangladesh. Clear answers, written for readers.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&h=630&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Policies — Kagoj Ghor",
+    "description": "Privacy, terms, refunds and delivery — the boring bits, written clearly.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Policies — Privacy, Terms, Refunds and Delivery",
+    "description": "Privacy, terms, refund and delivery policies for Kagoj Ghor, an independent bookshop in Dhaka.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Kagoj Ghor"
+    },
+    "about": {
+      "@type": "BookStore",
+      "name": "Kagoj Ghor",
+      "telephone": "+8801817807594",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop 4, House 27, Road 11, Banani",
+        "addressLocality": "Dhaka",
+        "postalCode": "1213",
+        "addressCountry": "BD"
+      }
+    }
+  },
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FBF7EE\">"
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Book photograph placeholder">
+  <rect width="800" height="600" fill="#F3EAD8"/>
+  <rect x="24" y="24" width="752" height="552" fill="none" stroke="#151515" stroke-width="4"/>
+  <g transform="translate(400 300)">
+    <path d="M-170 -80c56-22 112-19 170 14v170c-58-33-114-36-170-14v-170Z" fill="#FBF7EE" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M170 -80c-56-22-112-19-170 14v170c58-33 114-36 170-14v-170Z" fill="#E8553D" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M0 -66v170" stroke="#151515" stroke-width="6"/>
+    <path d="M-120 -20c24-7 46-5 66 5M-120 26c24-7 46-5 66 5M120 -20c-24-7-46-5-66 5M120 26c-24-7-46-5-66 5" stroke="#151515" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="540" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="4" fill="#6B6358">KAGOJ GHOR</text>
+</svg>

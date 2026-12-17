@@ -1,0 +1,53 @@
+{
+  "title": "Kagoj Ghor — Bangla & English Books, Delivered Across Bangladesh",
+  "description": "An independent bookshop for Bangla and English readers. Bestsellers, new arrivals, pre-orders, children's books and admission guides, delivered nationwide with cash on delivery.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&h=630&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Kagoj Ghor — Books for the life you're building",
+    "description": "Bangla and English books, hand-picked in Dhaka. Bestsellers, pre-orders, children's shelves and admission guides. Order on WhatsApp, pay on delivery.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Kagoj Ghor — Books for the life you're building",
+    "description": "Bangla and English books, hand-picked in Dhaka. Order on WhatsApp, pay on delivery."
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "Kagoj Ghor",
+    "alternateName": "কাগজঘর",
+    "description": "An independent bookshop for Bangla and English books in Dhaka, delivering nationwide with cash on delivery.",
+    "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&h=800&q=80&auto=format&fit=crop",
+    "url": "https://kagojghor.com/",
+    "telephone": "+8801817807594",
+    "email": "hello@kagojghor.com",
+    "priceRange": "৳320–৳1,450",
+    "currenciesAccepted": "BDT",
+    "paymentAccepted": "Cash on Delivery",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop 4, House 27, Road 11, Banani",
+      "addressLocality": "Dhaka",
+      "postalCode": "1213",
+      "addressCountry": "BD"
+    },
+    "openingHours": "Sa-Th 10:00-20:00",
+    "sameAs": [
+      "https://facebook.com/kagojghor",
+      "https://instagram.com/kagojghor",
+      "https://youtube.com/@kagojghor",
+      "https://tiktok.com/@kagojghor"
+    ]
+  },
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FBF7EE\">"
+  ]
+}

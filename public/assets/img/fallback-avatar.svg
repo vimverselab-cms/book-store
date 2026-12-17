@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Portrait placeholder">
+  <rect width="320" height="320" fill="#F3EAD8"/>
+  <circle cx="160" cy="128" r="52" fill="#6CC3A0" stroke="#151515" stroke-width="4"/>
+  <path d="M62 300c8-64 48-96 98-96s90 32 98 96" fill="#E8553D" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M120 122c8-30 24-46 40-46s32 16 40 46" fill="#151515"/>
+  <circle cx="142" cy="128" r="5" fill="#151515"/>
+  <circle cx="178" cy="128" r="5" fill="#151515"/>
+  <path d="M146 150c8 7 20 7 28 0" stroke="#151515" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

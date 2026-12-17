@@ -1,0 +1,565 @@
+---
+// Migrated from index.html. Texts, links and images live in content/data/home.json.
+import data from '../../content/data/home.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/home.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {"data-page":"books"},
+    styles: ["https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#FBF7EE", cream: "#F3EAD8", ink: "#151515", tomato: "#E8553D",
+            cobalt: "#2747D8", mustard: "#F2B33D", mint: "#6CC3A0", muted: "#5F574C"
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+            bangla: ['"Hind Siliguri"', "sans-serif"]
+          },
+          borderRadius: { sm: "10px", DEFAULT: "18px", lg: "28px" },
+          boxShadow: { pop: "6px 6px 0 #151515", soft: "0 24px 60px -30px rgba(21,21,21,.45)" },
+          maxWidth: { prose: "68ch" },
+          transitionTimingFunction: { pop: "cubic-bezier(.22,1,.36,1)" }
+        }
+      }
+    };
+  </script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer=""></script>
+  </Fragment>
+
+  <a {...cms.field('link1', 'link', { class: "skip-link" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__eyebrow-row">
+            <span {...cms.field('text1', 'text', { class: "eyebrow" })}>{cms.text('text1')}</span>
+            <span {...cms.field('text2', 'text', { class: "sticker sticker--mint sticker--straight" })}>{cms.text('text2')}</span>
+          </div>
+          <h1 class="display-hero hero__title" id="hero-title"> <span {...cms.field('text3', 'text')}>{cms.text('text3')}</span><br /><em {...cms.field('text4', 'text')}>{cms.text('text4')}</em> <span {...cms.field('text5', 'text', { class: "marker" })}>{cms.text('text5')}</span>
+          </h1>
+          <span lang="bn" {...cms.field('text6', 'text', { class: "hero__bangla" })}>{cms.text('text6')}</span>
+          <p {...cms.field('text7', 'text', { class: "lede hero__lede" })}>{cms.text('text7')}</p>
+          <div class="hero__actions">
+            <a {...cms.field('link2', 'link', { class: "btn btn--ink btn--lg" })}> <span data-cms-text>{cms.text('link2.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#preorder">
+              <span style="transform:none;box-shadow:none;padding:.18rem .4rem;border-width:1.5px" {...cms.field('text8', 'text', { class: "sticker sticker--cobalt" })}>{cms.text('text8')}</span> <span {...cms.field('text9', 'text')}>{cms.text('text9')}</span> </a>
+          </div>
+          <div class="hero__micro">
+            <span><i data-lucide="banknote" aria-hidden="true"></i> <span {...cms.field('text10', 'text')}>{cms.text('text10')}</span></span>
+            <span><i data-lucide="package-check" aria-hidden="true"></i> <span {...cms.field('text11', 'text')}>{cms.text('text11')}</span></span>
+            <span><i data-lucide="bookmark" aria-hidden="true"></i> <span {...cms.field('text12', 'text')}>{cms.text('text12')}</span></span>
+          </div>
+          <div class="hero__stats" role="group" aria-label="Shop statistics">
+            <div class="hero__stat"><strong id="statTitles" {...cms.field('text13', 'text')}>{cms.text('text13')}</strong><span {...cms.field('text14', 'text')}>{cms.text('text14')}</span></div>
+            <div class="hero__stat"><strong id="statAuthors" {...cms.field('text15', 'text')}>{cms.text('text15')}</strong><span {...cms.field('text16', 'text')}>{cms.text('text16')}</span></div>
+            <div class="hero__stat"><strong id="statRating"><span {...cms.field('text17', 'text')}>{cms.text('text17')}</span><em {...cms.field('text18', 'text')}>{cms.text('text18')}</em></strong><span {...cms.field('text19', 'text')}>{cms.text('text19')}</span></div>
+          </div>
+        </div>
+
+        <div class="hero__stage" id="heroStage" role="group" aria-label="A 3D bookshelf of bestsellers">
+          <span class="hero__blob" aria-hidden="true"></span>
+          <span class="hero__blob hero__blob--small" aria-hidden="true"></span>
+          <p class="hero__doodle hero__doodle--top" aria-hidden="true"><span {...cms.field('text20', 'text')}>{cms.text('text20')}</span><br /><span {...cms.field('text21', 'text')}>{cms.text('text21')}</span></p>
+          <div class="shelf-scene">
+            <div class="shelf-tilt" id="shelfTilt">
+              <div class="shelf-row" id="heroShelf"></div>
+              <div class="shelf-board" aria-hidden="true"></div>
+              <div class="shelf-shadow" aria-hidden="true"></div>
+              <span class="shelf-sticker shelf-sticker--1"><i data-lucide="sparkles" aria-hidden="true"></i> <span {...cms.field('text22', 'text')}>{cms.text('text22')}</span></span>
+              <span class="shelf-sticker shelf-sticker--2"><i data-lucide="badge-percent" aria-hidden="true"></i> <span {...cms.field('text23', 'text')}>{cms.text('text23')}</span></span>
+              <span class="shelf-sticker shelf-sticker--3"><i data-lucide="book-open" aria-hidden="true"></i> <span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></span>
+            </div>
+          </div>
+          <p class="hero__doodle hero__doodle--bottom" aria-hidden="true"><span {...cms.field('text25', 'text')}>{cms.text('text25')}</span><br /><span {...cms.field('text26', 'text')}>{cms.text('text26')}</span></p>
+        </div>
+      </div>
+    </section>
+
+    
+    <div class="offer-strip" role="group" aria-label="Shop promises">
+      <div class="offer-strip__track" aria-hidden="true">
+        <span class="offer-strip__item"><i data-lucide="badge-percent"></i> <span {...cms.field('text27', 'text')}>{cms.text('text27')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="banknote"></i> <span {...cms.field('text28', 'text')}>{cms.text('text28')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="truck"></i> <span {...cms.field('text29', 'text')}>{cms.text('text29')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="package-check"></i> <span {...cms.field('text30', 'text')}>{cms.text('text30')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="bookmark"></i> <span {...cms.field('text31', 'text')}>{cms.text('text31')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="badge-percent"></i> <span {...cms.field('text32', 'text')}>{cms.text('text32')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="banknote"></i> <span {...cms.field('text33', 'text')}>{cms.text('text33')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="truck"></i> <span {...cms.field('text34', 'text')}>{cms.text('text34')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="package-check"></i> <span {...cms.field('text35', 'text')}>{cms.text('text35')}</span></span>
+        <span class="offer-strip__star"></span>
+        <span class="offer-strip__item"><i data-lucide="bookmark"></i> <span {...cms.field('text36', 'text')}>{cms.text('text36')}</span></span>
+        <span class="offer-strip__star"></span>
+      </div>
+      <p {...cms.field('text37', 'text', { class: "sr-only" })}>{cms.text('text37')}</p>
+    </div>
+
+    
+    <section class="section section--tight" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text38', 'text', { class: "eyebrow" })}>{cms.text('text38')}</span>
+            <h2 class="display-xl" id="categories-title"><span {...cms.field('text39', 'text')}>{cms.text('text39')}</span> <span {...cms.field('text40', 'text', { class: "marker" })}>{cms.text('text40')}</span></h2>
+            <p {...cms.field('text41', 'text', { class: "lede" })}>{cms.text('text41')}</p>
+          </div>
+          <div class="section-head__side">
+            <a {...cms.field('link3', 'link', { class: "link-arrow" })}><span data-cms-text>{cms.text('link3.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="cat-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="bestsellers" aria-labelledby="bestsellers-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text42', 'text', { class: "eyebrow" })}>{cms.text('text42')}</span>
+            <h2 class="display-xl" id="bestsellers-title"><span {...cms.field('text43', 'text')}>{cms.text('text43')}</span> <span {...cms.field('text44', 'text', { class: "marker marker--mint" })}>{cms.text('text44')}</span></h2>
+            <p {...cms.field('text45', 'text', { class: "lede" })}>{cms.text('text45')}</p>
+          </div>
+          <div class="section-head__side">
+            <div class="rail__controls">
+              <button class="rail__btn" type="button" data-rail-prev="bestsellerRail" aria-label="Scroll bestsellers left"><i data-lucide="arrow-left"></i></button>
+              <button class="rail__btn" type="button" data-rail-next="bestsellerRail" aria-label="Scroll bestsellers right"><i data-lucide="arrow-right"></i></button>
+            </div>
+            <a {...cms.field('link4', 'link', { class: "link-arrow" })}><span data-cms-text>{cms.text('link4.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="rail" id="bestsellerRail" tabindex="0" role="region" aria-label="Bestselling books"></div>
+      </div>
+    </section>
+
+    
+    <section class="section section--cream" id="new-arrivals" aria-labelledby="new-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text46', 'text', { class: "eyebrow" })}>{cms.text('text46')}</span>
+            <h2 class="display-xl" id="new-title"><span {...cms.field('text47', 'text')}>{cms.text('text47')}</span> <span {...cms.field('text48', 'text', { class: "marker marker--tomato" })}>{cms.text('text48')}</span></h2>
+            <p {...cms.field('text49', 'text', { class: "lede" })}>{cms.text('text49')}</p>
+          </div>
+          <div class="section-head__side">
+            <div class="rail__controls">
+              <button class="rail__btn" type="button" data-rail-prev="newRail" aria-label="Scroll new arrivals left"><i data-lucide="arrow-left"></i></button>
+              <button class="rail__btn" type="button" data-rail-next="newRail" aria-label="Scroll new arrivals right"><i data-lucide="arrow-right"></i></button>
+            </div>
+            <a {...cms.field('link5', 'link', { class: "link-arrow" })}><span data-cms-text>{cms.text('link5.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="rail" id="newRail" tabindex="0" role="region" aria-label="New arrival books"></div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="preorder" aria-labelledby="preorder-title">
+      <div class="container">
+        <div class="preorder reveal">
+          <div class="preorder__grid">
+            <div>
+              <span {...cms.field('text50', 'text', { class: "sticker sticker--mustard" })}>{cms.text('text50')}</span>
+              <h2 class="display-xl" id="preorder-title" style="margin-top:1rem"><span {...cms.field('text51', 'text')}>{cms.text('text51')}</span> <span {...cms.field('text52', 'text', { class: "marker marker--mint" })}>{cms.text('text52')}</span> <span {...cms.field('text53', 'text')}>{cms.text('text53')}</span></h2>
+              <p {...cms.field('text54', 'text', { class: "lede" })}>{cms.text('text54')}</p>
+              <div class="preorder__release-list" id="preorderReleases"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:.65rem;align-items:center">
+                <a {...cms.field('link6', 'link', { class: "btn btn--mustard" })}><span data-cms-text>{cms.text('link6.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                <span style="font-size:.72rem;color:rgba(251,247,238,.68);display:inline-flex;align-items:center;gap:.35rem"><i data-lucide="calendar-check" style="width:14px;height:14px"></i> <span {...cms.field('text55', 'text')}>{cms.text('text55')}</span></span>
+              </div>
+            </div>
+            <div class="preorder__cards" id="preorderCards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text56', 'text', { class: "eyebrow" })}>{cms.text('text56')}</span>
+            <h2 class="display-xl" id="shop-title"><span {...cms.field('text57', 'text')}>{cms.text('text57')}</span> <span {...cms.field('text58', 'text', { class: "marker" })}>{cms.text('text58')}</span></h2>
+            <p {...cms.field('text59', 'text', { class: "lede" })}>{cms.text('text59')}</p>
+          </div>
+          <div class="section-head__side">
+            <span class="pill pill--ink"><i data-lucide="library" aria-hidden="true" style="width:13px;height:13px"></i> <span id="shopTotal" {...cms.field('text60', 'text')}>{cms.text('text60')}</span> <span {...cms.field('text61', 'text')}>{cms.text('text61')}</span></span>
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <aside class="filters" id="shopFilters" aria-label="Filter books">
+            <div class="filters__head">
+              <h3 {...cms.field('text62', 'text', { class: "filters__title" })}>{cms.text('text62')}</h3>
+              <button type="button" id="resetFilters" {...cms.field('text63', 'text', { class: "filters__reset" })}>{cms.text('text63')}</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSearch" {...cms.field('text64', 'text', { class: "filter-group__label" })}>{cms.text('text64')}</label>
+              <div class="filter-search">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input class="input" type="search" id="filterSearch" placeholder="Title, author or ISBN" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span {...cms.field('text65', 'text', { class: "filter-group__label" })}>{cms.text('text65')}</span>
+              <div class="segmented" role="group" aria-label="Filter by language">
+                <button type="button" data-language="" aria-pressed="true" {...cms.field('text66', 'text')}>{cms.text('text66')}</button>
+                <button type="button" data-language="Bangla" aria-pressed="false" {...cms.field('text67', 'text')}>{cms.text('text67')}</button>
+                <button type="button" data-language="English" aria-pressed="false" {...cms.field('text68', 'text')}>{cms.text('text68')}</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span {...cms.field('text69', 'text', { class: "filter-group__label" })}>{cms.text('text69')}</span>
+              <div class="filter-options" id="categoryFilters">
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="" checked="" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text70', 'text', { class: "filter-radio__label" })}>{cms.text('text70')}</span>
+                  <span data-cat-count="" {...cms.field('text71', 'text', { class: "filter-radio__count" })}>{cms.text('text71')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Fiction" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text72', 'text', { class: "filter-radio__label" })}>{cms.text('text72')}</span>
+                  <span data-cat-count="Fiction" {...cms.field('text73', 'text', { class: "filter-radio__count" })}>{cms.text('text73')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Non-fiction" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text74', 'text', { class: "filter-radio__label" })}>{cms.text('text74')}</span>
+                  <span data-cat-count="Non-fiction" {...cms.field('text75', 'text', { class: "filter-radio__count" })}>{cms.text('text75')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Islamic" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text76', 'text', { class: "filter-radio__label" })}>{cms.text('text76')}</span>
+                  <span data-cat-count="Islamic" {...cms.field('text77', 'text', { class: "filter-radio__count" })}>{cms.text('text77')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Academic" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text78', 'text', { class: "filter-radio__label" })}>{cms.text('text78')}</span>
+                  <span data-cat-count="Academic" {...cms.field('text79', 'text', { class: "filter-radio__count" })}>{cms.text('text79')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Children" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text80', 'text', { class: "filter-radio__label" })}>{cms.text('text80')}</span>
+                  <span data-cat-count="Children" {...cms.field('text81', 'text', { class: "filter-radio__count" })}>{cms.text('text81')}</span>
+                </label>
+                <label class="filter-radio">
+                  <input type="radio" name="category" value="Self-help" />
+                  <span class="filter-radio__dot"></span>
+                  <span {...cms.field('text82', 'text', { class: "filter-radio__label" })}>{cms.text('text82')}</span>
+                  <span data-cat-count="Self-help" {...cms.field('text83', 'text', { class: "filter-radio__count" })}>{cms.text('text83')}</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label for="authorFilter" {...cms.field('text84', 'text', { class: "filter-group__label" })}>{cms.text('text84')}</label>
+              <select class="select filter-select" id="authorFilter" data-filter="author">
+                <option value="" {...cms.field('text85', 'text')}>{cms.text('text85')}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="publisherFilter" {...cms.field('text86', 'text', { class: "filter-group__label" })}>{cms.text('text86')}</label>
+              <select class="select filter-select" id="publisherFilter" data-filter="publisher">
+                <option value="" {...cms.field('text87', 'text')}>{cms.text('text87')}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__label"><span {...cms.field('text88', 'text')}>{cms.text('text88')}</span> <span id="priceValue" {...cms.field('text89', 'text', { class: "filter-group__value" })}>{cms.text('text89')}</span></div>
+              <div class="range-wrap">
+                <input class="range" id="priceRange" type="range" min="300" max="1500" step="50" value="1500" aria-label="Maximum price" />
+                <div class="range-labels"><span {...cms.field('text90', 'text')}>{cms.text('text90')}</span><span {...cms.field('text91', 'text')}>{cms.text('text91')}</span></div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span {...cms.field('text92', 'text', { class: "filter-group__label" })}>{cms.text('text92')}</span>
+              <label class="filter-radio">
+                <input type="checkbox" id="preorderOnly" />
+                <span class="filter-radio__dot"></span>
+                <span {...cms.field('text93', 'text', { class: "filter-radio__label" })}>{cms.text('text93')}</span>
+              </label>
+            </div>
+          </aside>
+
+          <div class="shop-main">
+            <div class="shop-toolbar">
+              <button class="filter-mobile-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="shopFilters">
+                <i data-lucide="sliders-horizontal" aria-hidden="true"></i> <span {...cms.field('text94', 'text')}>{cms.text('text94')}</span> <span style="padding:.05rem .35rem;font-size:.6rem" id="filterCount" {...cms.field('text95', 'text', { class: "pill" })}>{cms.text('text95')}</span>
+              </button>
+              <p class="shop-count"><span {...cms.field('text96', 'text')}>{cms.text('text96')}</span> <strong id="resultCount" {...cms.field('text97', 'text')}>{cms.text('text97')}</strong> <span {...cms.field('text98', 'text')}>{cms.text('text98')}</span> <strong id="resultTotal" {...cms.field('text99', 'text')}>{cms.text('text99')}</strong> <span {...cms.field('text100', 'text')}>{cms.text('text100')}</span></p>
+              <div class="shop-sort">
+                <label for="sortSelect" {...cms.field('text101', 'text')}>{cms.text('text101')}</label>
+                <select class="select" id="sortSelect">
+                  <option value="bestselling" {...cms.field('text102', 'text')}>{cms.text('text102')}</option>
+                  <option value="newest" {...cms.field('text103', 'text')}>{cms.text('text103')}</option>
+                  <option value="price-low" {...cms.field('text104', 'text')}>{cms.text('text104')}</option>
+                  <option value="price-high" {...cms.field('text105', 'text')}>{cms.text('text105')}</option>
+                  <option value="rating" {...cms.field('text106', 'text')}>{cms.text('text106')}</option>
+                </select>
+              </div>
+            </div>
+            <div class="active-chips" id="activeChips"></div>
+            <div class="shop-grid" id="shopGrid" aria-live="polite"></div>
+            <div class="shop-more">
+              <button class="btn btn--ink" type="button" id="loadMore"><span {...cms.field('text107', 'text')}>{cms.text('text107')}</span> <i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--tight" id="authors" aria-labelledby="authors-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text108', 'text', { class: "eyebrow" })}>{cms.text('text108')}</span>
+            <h2 class="display-xl" id="authors-title"><span {...cms.field('text109', 'text')}>{cms.text('text109')}</span> <span {...cms.field('text110', 'text', { class: "marker marker--mint" })}>{cms.text('text110')}</span></h2>
+            <p {...cms.field('text111', 'text', { class: "lede" })}>{cms.text('text111')}</p>
+          </div>
+          <div class="section-head__side">
+            <span class="pill pill--ink"><i data-lucide="pen-line" aria-hidden="true" style="width:13px;height:13px"></i> <span {...cms.field('text112', 'text')}>{cms.text('text112')}</span></span>
+          </div>
+        </div>
+        <div class="authors-grid" id="authorsGrid"></div>
+      </div>
+    </section>
+
+    
+    <section class="botm on-dark" id="book-of-month" aria-labelledby="botmTitle">
+      <img onerror="this.onerror=null;this.src='/assets/img/fallback-photo.svg';this.classList.add('is-loaded')" {...cms.field('image1', 'image', { class: "botm__bg imgfade" })} />
+      <div class="container">
+        <div class="botm__grid">
+          <div class="botm__copy">
+            <span {...cms.field('text113', 'text', { class: "sticker sticker--tomato" })}>{cms.text('text113')}</span>
+            <h2 id="botmTitle" style="margin-top:1rem" {...cms.field('text114', 'text', { class: "display-xl" })}>{cms.text('text114')}</h2>
+            <p id="botmTitleBn" lang="bn" {...cms.field('text115', 'text', { class: "botm__title-bn" })}>{cms.text('text115')}</p>
+            <div class="botm__meta">
+              <span id="botmAuthor" {...cms.field('text116', 'text')}>{cms.text('text116')}</span>
+              <span class="divider-dot"></span>
+              <span id="botmMeta" {...cms.field('text117', 'text')}>{cms.text('text117')}</span>
+              <span class="divider-dot"></span>
+              <span class="rating-line" style="margin:0"><span class="stars" id="botmStars" style="--rating:4.8" role="img" aria-label="4.8 out of 5"></span> <strong {...cms.field('text118', 'text')}>{cms.text('text118')}</strong></span>
+            </div>
+            <p id="botmSummary" {...cms.field('text119', 'text', { class: "botm__summary" })}>{cms.text('text119')}</p>
+            <blockquote id="botmQuote" {...cms.field('text120', 'text', { class: "botm__quote" })}>{cms.text('text120')}</blockquote>
+            <div class="botm__actions">
+              <div class="botm__price"><strong id="botmPrice" {...cms.field('text121', 'text')}>{cms.text('text121')}</strong> <s id="botmOldPrice" {...cms.field('text122', 'text')}>{cms.text('text122')}</s></div>
+              <a id="botmLink" {...cms.field('link7', 'link', { class: "btn btn--mustard" })}><span data-cms-text>{cms.text('link7.text')}</span> <i data-lucide="book-open" aria-hidden="true"></i></a>
+              <button class="btn btn--ghost" type="button" data-add="BG-101" style="color:var(--paper);border-color:rgba(251,247,238,.5);box-shadow:none"><i data-lucide="shopping-bag" aria-hidden="true"></i> <span {...cms.field('text123', 'text')}>{cms.text('text123')}</span></button>
+            </div>
+          </div>
+
+          <div class="openbook-scene">
+            <div class="openbook-float">
+              <div class="openbook">
+                <span class="openbook__ribbon" aria-hidden="true"></span>
+                <div class="openbook__page openbook__page--left">
+                  <p {...cms.field('text124', 'text', { class: "ob-kicker" })}>{cms.text('text124')}</p>
+                  <h3 {...cms.field('text125', 'text', { class: "ob-title" })}>{cms.text('text125')}</h3>
+                  <div class="ob-rule"></div>
+                  <p {...cms.field('text126', 'text', { class: "ob-author" })}>{cms.text('text126')}</p>
+                  <p id="botmLeftExcerpt" {...cms.field('text127', 'text', { class: "ob-excerpt" })}>{cms.text('text127')}</p>
+                  <span {...cms.field('text128', 'text', { class: "ob-page-num ob-page-num--left" })}>{cms.text('text128')}</span>
+                </div>
+                <div class="openbook__page openbook__page--right">
+                  <p {...cms.field('text129', 'text', { class: "ob-kicker" })}>{cms.text('text129')}</p>
+                  <h3 style="font-size:clamp(1.2rem,2.2vw,1.65rem)" {...cms.field('text130', 'text', { class: "ob-title" })}>{cms.text('text130')}</h3>
+                  <div class="ob-rule"></div>
+                  <p {...cms.field('text131', 'text', { class: "ob-excerpt" })}>{cms.text('text131')}</p>
+                  <p style="margin-top:.7rem" {...cms.field('text132', 'text', { class: "ob-excerpt" })}>{cms.text('text132')}</p>
+                  <span {...cms.field('text133', 'text', { class: "ob-page-num ob-page-num--right" })}>{cms.text('text133')}</span>
+                </div>
+              </div>
+              <span {...cms.field('text134', 'text', { class: "sticker sticker--tomato ob-sticker" })}>{cms.text('text134')}</span>
+            </div>
+            <p {...cms.field('text135', 'text', { class: "openbook-scene__caption" })}>{cms.text('text135')}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text136', 'text', { class: "eyebrow" })}>{cms.text('text136')}</span>
+            <h2 class="display-xl" id="reviews-title"><span {...cms.field('text137', 'text')}>{cms.text('text137')}</span> <span {...cms.field('text138', 'text', { class: "marker marker--tomato" })}>{cms.text('text138')}</span></h2>
+          </div>
+          <div class="section-head__side">
+            <div class="reviews-summary">
+              <strong id="reviewsAverage" {...cms.field('text139', 'text')}>{cms.text('text139')}</strong>
+              <div><span {...cms.field('text140', 'text')}>{cms.text('text140')}</span><div class="stars" id="reviewsStars" style="--rating:4.7" role="img" aria-label="4.7 out of 5 stars"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <span class="review-card__quote" aria-hidden="true">“</span>
+            <span class="stars stars--lg" style="--rating:5" role="img" aria-label="5 out of 5 stars"></span>
+            <p {...cms.field('text141', 'text', { class: "review-card__text" })}>{cms.text('text141')}</p>
+            <div class="review-card__foot">
+              <img onerror="this.onerror=null;this.src='/assets/img/fallback-avatar.svg';this.classList.add('is-loaded')" onload="this.classList.add('is-loaded')" {...cms.field('image2', 'image', { class: "review-card__avatar imgfade" })} />
+              <div><p {...cms.field('text142', 'text', { class: "review-card__name" })}>{cms.text('text142')}</p><p {...cms.field('text143', 'text', { class: "review-card__meta" })}>{cms.text('text143')}</p></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <span class="review-card__quote" aria-hidden="true">“</span>
+            <span class="stars stars--lg" style="--rating:5" role="img" aria-label="5 out of 5 stars"></span>
+            <p {...cms.field('text144', 'text', { class: "review-card__text" })}>{cms.text('text144')}</p>
+            <div class="review-card__foot">
+              <img onerror="this.onerror=null;this.src='/assets/img/fallback-avatar.svg';this.classList.add('is-loaded')" onload="this.classList.add('is-loaded')" {...cms.field('image3', 'image', { class: "review-card__avatar imgfade" })} />
+              <div><p {...cms.field('text145', 'text', { class: "review-card__name" })}>{cms.text('text145')}</p><p {...cms.field('text146', 'text', { class: "review-card__meta" })}>{cms.text('text146')}</p></div>
+            </div>
+          </article>
+          <article class="review-card">
+            <span class="review-card__quote" aria-hidden="true">“</span>
+            <span class="stars stars--lg" style="--rating:5" role="img" aria-label="5 out of 5 stars"></span>
+            <p {...cms.field('text147', 'text', { class: "review-card__text" })}>{cms.text('text147')}</p>
+            <div class="review-card__foot">
+              <img onerror="this.onerror=null;this.src='/assets/img/fallback-avatar.svg';this.classList.add('is-loaded')" onload="this.classList.add('is-loaded')" {...cms.field('image4', 'image', { class: "review-card__avatar imgfade" })} />
+              <div><p {...cms.field('text148', 'text', { class: "review-card__name" })}>{cms.text('text148')}</p><p {...cms.field('text149', 'text', { class: "review-card__meta" })}>{cms.text('text149')}</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--tight" id="challenge" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="challenge reveal">
+          <div class="challenge__copy">
+            <span {...cms.field('text150', 'text', { class: "sticker sticker--paper" })}>{cms.text('text150')}</span>
+            <h2 id="challenge-title" {...cms.field('text151', 'text', { class: "display-xl" })}>{cms.text('text151')}</h2>
+            <p {...cms.field('text152', 'text')}>{cms.text('text152')}</p>
+            <div class="challenge__form">
+              <a data-wa-message="Hi, I would like to join the 12-book year reading challenge. Please send me the reading log." {...cms.field('link8', 'link', { class: "btn btn--ink" })}><span data-cms-text>{cms.text('link8.text')}</span> <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              <span style="font-size:.72rem;color:rgba(21,21,21,.65);display:inline-flex;align-items:center;gap:.35rem"><i data-lucide="bookmark-check" style="width:15px;height:15px"></i> <span {...cms.field('text153', 'text')}>{cms.text('text153')}</span></span>
+            </div>
+            <span aria-hidden="true" {...cms.field('text154', 'text', { class: "challenge__num" })}>{cms.text('text154')}</span>
+          </div>
+          <div class="challenge__img-wrap">
+            <img onerror="this.onerror=null;this.src='/assets/img/fallback-photo.svg';this.classList.add('is-loaded')" onload="this.classList.add('is-loaded')" {...cms.field('image5', 'image', { class: "imgfade" })} />
+            <span class="challenge__img-tag"><i data-lucide="leaf" aria-hidden="true"></i> <span {...cms.field('text155', 'text')}>{cms.text('text155')}</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq">
+          <div class="faq__side">
+            <span {...cms.field('text156', 'text', { class: "eyebrow" })}>{cms.text('text156')}</span>
+            <h2 class="display-xl" id="faq-title"><span {...cms.field('text157', 'text')}>{cms.text('text157')}</span> <span {...cms.field('text158', 'text', { class: "marker" })}>{cms.text('text158')}</span></h2>
+            <p {...cms.field('text159', 'text', { class: "lede" })}>{cms.text('text159')}</p>
+            <a data-wa-message="Hi, I have a question about an order." {...cms.field('link9', 'link', { class: "btn btn--wa" })}><i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link9.text')}</span></a>
+          </div>
+          <div class="faq__list" id="faqList">
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"> <span {...cms.field('text160', 'text')}>{cms.text('text160')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                <div><p {...cms.field('text161', 'text')}>{cms.text('text161')}</p></div>
+              </div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"> <span {...cms.field('text162', 'text')}>{cms.text('text162')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                <div><p><span {...cms.field('text163', 'text')}>{cms.text('text163')}</span> <strong data-delivery-inside="" {...cms.field('text164', 'text')}>{cms.text('text164')}</strong> <span {...cms.field('text165', 'text')}>{cms.text('text165')}</span> <strong data-delivery-outside="" {...cms.field('text166', 'text')}>{cms.text('text166')}</strong><span {...cms.field('text167', 'text')}>{cms.text('text167')}</span></p></div>
+              </div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"> <span {...cms.field('text168', 'text')}>{cms.text('text168')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                <div><p {...cms.field('text169', 'text')}>{cms.text('text169')}</p></div>
+              </div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"> <span {...cms.field('text170', 'text')}>{cms.text('text170')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                <div><p {...cms.field('text171', 'text')}>{cms.text('text171')}</p></div>
+              </div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"> <span {...cms.field('text172', 'text')}>{cms.text('text172')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+                <div><p {...cms.field('text173', 'text')}>{cms.text('text173')}</p></div>
+              </div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"> <span {...cms.field('text174', 'text')}>{cms.text('text174')}</span> <span class="faq__icon"><i data-lucide="plus" aria-hidden="true"></i></span>
+              </button>
+              <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+                <div><p {...cms.field('text175', 'text')}>{cms.text('text175')}</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <noscript>
+    &lt;div style="padding:2rem;border-top:2px solid #151515;background:#F3EAD8;font-size:.9rem"&gt;
+      &lt;strong&gt;Kagoj Ghor&lt;/strong&gt; needs JavaScript to show the shelves and open the bag. You can still
+      &lt;a href="https://wa.me/8801817807594?text=Hi%2C%20I%20am%20looking%20for%20a%20book"&gt;message us on WhatsApp&lt;/a&gt; at +8801817807594.
+    &lt;/div&gt;
+  </noscript>
+
+  <script is:inline src="/assets/js/config.js" defer=""></script>
+  <script is:inline src="/assets/js/books.js" defer=""></script>
+  <script is:inline src="/assets/js/cart.js" defer=""></script>
+  <script is:inline src="/assets/js/app.js" defer=""></script>
+
+
+
+</BaseLayout>

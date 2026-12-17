@@ -1,0 +1,234 @@
+---
+// Migrated from book.html. Texts, links and images live in content/data/book.json.
+import data from '../../content/data/book.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/book.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {},
+    bodyAttrs: {"data-page":"book"},
+    styles: ["https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#FBF7EE", cream: "#F3EAD8", ink: "#151515", tomato: "#E8553D",
+            cobalt: "#2747D8", mustard: "#F2B33D", mint: "#6CC3A0", muted: "#5F574C"
+          },
+          fontFamily: {
+            display: ['"DM Serif Display"', "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+            bangla: ['"Hind Siliguri"', "sans-serif"]
+          },
+          borderRadius: { sm: "10px", DEFAULT: "18px", lg: "28px" },
+          boxShadow: { pop: "6px 6px 0 #151515", soft: "0 24px 60px -30px rgba(21,21,21,.45)" },
+          maxWidth: { prose: "68ch" },
+          transitionTimingFunction: { pop: "cubic-bezier(.22,1,.36,1)" }
+        }
+      }
+    };
+  </script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer=""></script>
+    <script is:inline type="application/ld+json" id="book-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "The Last Tram to Chittagong",
+    "author": { "@type": "Person", "name": "Nusrat Jahan Chowdhury" },
+    "isbn": "978-984-90123-4-1",
+    "numberOfPages": 328,
+    "inLanguage": "bn",
+    "publisher": { "@type": "Organization", "name": "Nilkantha Press" },
+    "description": "A rain-soaked homecoming, a missing father, and one last tram ride that refuses to leave on time.",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.8, "reviewCount": 214 },
+    "offers": { "@type": "Offer", "price": 720, "priceCurrency": "BDT", "availability": "https://schema.org/InStock" }
+  }
+  </script>
+  </Fragment>
+
+  <a {...cms.field('link1', 'link', { class: "skip-link" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="book-detail">
+      <div class="container">
+        <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb">
+          <a {...cms.field('link2', 'link')}><span data-cms-text>{cms.text('link2.text')}</span></a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <a {...cms.field('link3', 'link')}><span data-cms-text>{cms.text('link3.text')}</span></a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <a {...cms.field('link4', 'link')}><span data-cms-text>{cms.text('link4.text')}</span></a>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+          <span aria-current="page" {...cms.field('text1', 'text')}>{cms.text('text1')}</span>
+        </nav>
+
+        <div class="detail-grid" id="bookContent">
+          <div class="detail-stage">
+            <div class="detail-book-scene">
+              <div class="detail-book" id="detailBook" tabindex="0" role="img" aria-label="3D book: The Last Tram to Chittagong. Drag or use arrow keys to rotate.">
+                <div id="detailBookMount"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem">
+              <div class="detail-controls" role="group" aria-label="Rotate book">
+                <button class="detail-controls__btn" type="button" data-rotate-y="-35" aria-label="Turn book left"><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+                <button class="detail-controls__btn" type="button" data-rotate-y="35" aria-label="Turn book right"><i data-lucide="rotate-cw" aria-hidden="true"></i></button>
+                <button type="button" id="resetRotate" {...cms.field('text2', 'text', { class: "detail-controls__btn detail-controls__reset" })}>{cms.text('text2')}</button>
+              </div>
+              <span class="detail-drag-hint"><i data-lucide="mouse-pointer-2" aria-hidden="true"></i> <span {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+            </div>
+          </div>
+
+          <div class="detail-info">
+            <div class="detail-badges" id="detailBadges"></div>
+            <h1 id="detailTitle" {...cms.field('text4', 'text', { class: "detail-title" })}>{cms.text('text4')}</h1>
+            <p id="detailTitleBn" lang="bn" {...cms.field('text5', 'text', { class: "detail-title-bn" })}>{cms.text('text5')}</p>
+            <p class="detail-author"><span {...cms.field('text6', 'text')}>{cms.text('text6')}</span> <a id="detailAuthorLink" {...cms.field('link5', 'link')}><span data-cms-text>{cms.text('link5.text')}</span></a><span class="divider-dot"></span><span id="detailPublisher" {...cms.field('text7', 'text')}>{cms.text('text7')}</span></p>
+            <div class="detail-rating" id="detailRating"></div>
+
+            <div class="detail-price-box">
+              <div class="detail-price-box__main"><strong id="detailPrice" {...cms.field('text8', 'text')}>{cms.text('text8')}</strong><s id="detailOldPrice" {...cms.field('text9', 'text')}>{cms.text('text9')}</s></div>
+              <span id="detailDiscount" {...cms.field('text10', 'text', { class: "sticker sticker--tomato" })}>{cms.text('text10')}</span>
+              <span class="detail-price-box__save"><span {...cms.field('text11', 'text')}>{cms.text('text11')}</span><strong id="detailSave" {...cms.field('text12', 'text')}>{cms.text('text12')}</strong></span>
+            </div>
+
+            <div class="preorder-note" id="preorderNote" hidden="">
+              <i data-lucide="calendar-clock" aria-hidden="true"></i>
+              <p><strong {...cms.field('text13', 'text')}>{cms.text('text13')}</strong> <span id="preorderText" {...cms.field('text14', 'text')}>{cms.text('text14')}</span> <span {...cms.field('text15', 'text')}>{cms.text('text15')}</span></p>
+            </div>
+
+            <dl class="detail-meta" id="detailMeta"></dl>
+
+            <div class="detail-summary">
+              <h2 {...cms.field('text16', 'text')}>{cms.text('text16')}</h2>
+              <p id="detailSummary" {...cms.field('text17', 'text')}>{cms.text('text17')}</p>
+              <button class="btn btn--soft btn--sm" type="button" id="readLittle" style="margin-top:.85rem">
+                <i data-lucide="book-open" aria-hidden="true"></i> <span {...cms.field('text18', 'text')}>{cms.text('text18')}</span> </button>
+            </div>
+
+            <div class="detail-actions">
+              <div class="stepper">
+                <button type="button" id="qtyMinus" aria-label="Decrease quantity"><i data-lucide="minus" aria-hidden="true"></i></button>
+                <label for="qtyInput" {...cms.field('text19', 'text', { class: "sr-only" })}>{cms.text('text19')}</label>
+                <input id="qtyInput" type="number" min="1" max="20" value="1" inputmode="numeric" />
+                <button type="button" id="qtyPlus" aria-label="Increase quantity"><i data-lucide="plus" aria-hidden="true"></i></button>
+              </div>
+              <button class="btn btn--ink detail-actions__wide" type="button" id="addToBag"><i data-lucide="shopping-bag" aria-hidden="true"></i> <span {...cms.field('text20', 'text')}>{cms.text('text20')}</span></button>
+              <button class="btn btn--wa" type="button" id="orderWhatsapp"><i data-lucide="message-circle" aria-hidden="true"></i> <span {...cms.field('text21', 'text')}>{cms.text('text21')}</span></button>
+              <button class="detail-wish" type="button" id="wishBtn" aria-pressed="false" aria-label="Save to wishlist"><i data-lucide="heart" aria-hidden="true"></i></button>
+            </div>
+            <p style="margin-top:.55rem;font-size:.68rem;color:var(--muted)" {...cms.field('text22', 'text')}>{cms.text('text22')}</p>
+
+            <ul class="detail-perks">
+              <li><i data-lucide="banknote" aria-hidden="true"></i> <span {...cms.field('text23', 'text')}>{cms.text('text23')}</span></li>
+              <li><i data-lucide="package-check" aria-hidden="true"></i> <span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></li>
+              <li><i data-lucide="refresh-ccw" aria-hidden="true"></i> <span {...cms.field('text25', 'text')}>{cms.text('text25')}</span></li>
+              <li><i data-lucide="bookmark" aria-hidden="true"></i> <span {...cms.field('text26', 'text')}>{cms.text('text26')}</span></li>
+            </ul>
+
+            <a class="detail-author-card" id="authorCard" href="/?author=nusrat#shop">
+              <img onerror="this.onerror=null;this.src='/assets/img/fallback-avatar.svg'" {...cms.field('image1', 'image', { class: "detail-author-card__photo" })} />
+              <span>
+                <span id="authorCardName" {...cms.field('text27', 'text', { class: "detail-author-card__name" })}>{cms.text('text27')}</span>
+                <span id="authorCardRole" {...cms.field('text28', 'text', { class: "detail-author-card__role" })}>{cms.text('text28')}</span>
+              </span>
+              <span class="detail-author-card__arrow"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="not-found" id="bookNotFound" hidden="">
+          <span aria-hidden="true" {...cms.field('text29', 'text', { class: "not-found__num" })}>{cms.text('text29')}</span>
+          <span class="not-found__book"><i data-lucide="book-x" aria-hidden="true"></i></span>
+          <h1 {...cms.field('text30', 'text')}>{cms.text('text30')}</h1>
+          <p {...cms.field('text31', 'text')}>{cms.text('text31')}</p>
+          <div class="not-found__actions">
+            <a {...cms.field('link6', 'link', { class: "btn btn--ink" })}><span data-cms-text>{cms.text('link6.text')}</span> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a data-wa-message="Hi, I followed a book link that no longer works. Can you help me find it?" {...cms.field('link7', 'link', { class: "btn btn--wa" })}><i data-lucide="message-circle" aria-hidden="true"></i> <span data-cms-text>{cms.text('link7.text')}</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--tight" id="relatedSection" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text32', 'text', { class: "eyebrow" })}>{cms.text('text32')}</span>
+            <h2 class="display-lg" id="related-title"><span {...cms.field('text33', 'text')}>{cms.text('text33')}</span> <span {...cms.field('text34', 'text', { class: "marker" })}>{cms.text('text34')}</span></h2>
+          </div>
+          <div class="section-head__side">
+            <div class="rail__controls">
+              <button class="rail__btn" type="button" data-rail-prev="relatedRail" aria-label="Scroll related books left"><i data-lucide="arrow-left"></i></button>
+              <button class="rail__btn" type="button" data-rail-next="relatedRail" aria-label="Scroll related books right"><i data-lucide="arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" id="relatedRail" tabindex="0" role="region" aria-label="Related books"></div>
+      </div>
+    </section>
+
+    <section class="section section--cream section--tight" id="authorSection" aria-labelledby="author-more-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span {...cms.field('text35', 'text', { class: "eyebrow" })}>{cms.text('text35')}</span>
+            <h2 class="display-lg" id="author-more-title"><span {...cms.field('text36', 'text')}>{cms.text('text36')}</span> <span id="moreAuthorName" {...cms.field('text37', 'text', { class: "marker marker--mint" })}>{cms.text('text37')}</span></h2>
+          </div>
+          <div class="section-head__side">
+            <div class="rail__controls">
+              <button class="rail__btn" type="button" data-rail-prev="authorRail" aria-label="Scroll author books left"><i data-lucide="arrow-left"></i></button>
+              <button class="rail__btn" type="button" data-rail-next="authorRail" aria-label="Scroll author books right"><i data-lucide="arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="rail" id="authorRail" tabindex="0" role="region" aria-label="More books by the author"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="detail-sticky" id="detailSticky" role="region" aria-label="Quick order">
+    <div class="detail-sticky__inner">
+      <div class="detail-sticky__price"><strong id="stickyPrice" {...cms.field('text38', 'text')}>{cms.text('text38')}</strong><span {...cms.field('text39', 'text')}>{cms.text('text39')}</span></div>
+      <button class="btn btn--ink" type="button" id="stickyAdd"><i data-lucide="shopping-bag" aria-hidden="true"></i> <span {...cms.field('text40', 'text')}>{cms.text('text40')}</span></button>
+      <button class="btn btn--wa btn--icon" type="button" id="stickyOrder" aria-label="Order on WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="excerptModal" role="dialog" aria-modal="true" aria-labelledby="excerptTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal__head">
+        <h2 id="excerptTitle" {...cms.field('text41', 'text', { class: "modal__title" })}>{cms.text('text41')}</h2>
+        <button class="icon-btn js-excerpt-close" type="button" aria-label="Close excerpt"><i data-lucide="x" aria-hidden="true"></i></button>
+      </div>
+      <div class="excerpt-page">
+        <p id="excerptKicker" {...cms.field('text42', 'text', { class: "excerpt-page__kicker" })}>{cms.text('text42')}</p>
+        <h3 id="excerptBookTitle" {...cms.field('text43', 'text', { class: "excerpt-page__title" })}>{cms.text('text43')}</h3>
+        <p id="excerptText" {...cms.field('text44', 'text', { class: "excerpt-page__text" })}>{cms.text('text44')}</p>
+        <div class="excerpt-page__foot"><span id="excerptAuthor" {...cms.field('text45', 'text')}>{cms.text('text45')}</span><span {...cms.field('text46', 'text')}>{cms.text('text46')}</span></div>
+      </div>
+      <p {...cms.field('text47', 'text', { class: "modal__body-note" })}>{cms.text('text47')}</p>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script is:inline src="/assets/js/config.js" defer=""></script>
+  <script is:inline src="/assets/js/books.js" defer=""></script>
+  <script is:inline src="/assets/js/cart.js" defer=""></script>
+  <script is:inline src="/assets/js/book.js" defer=""></script>
+
+
+
+</BaseLayout>

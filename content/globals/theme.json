@@ -1,0 +1,18 @@
+{
+  "colors": {
+    "primary": "#4f46e5",
+    "primaryContrast": "#ffffff",
+    "background": "#FBF7EE",
+    "surface": "#f6f7fb",
+    "surfaceAlt": "#eceef6",
+    "text": "#151515",
+    "muted": "#5F574C",
+    "border": "rgba(21, 21, 21, 0.16)"
+  },
+  "fonts": {
+    "heading": "'\"DM Serif Display\"', 'Georgia', serif",
+    "body": "'Inter', system-ui, sans-serif"
+  },
+  "radius": "0.625rem",
+  "containerWidth": "72rem"
+}

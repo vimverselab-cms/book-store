@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kagoj Ghor book mark">
+  <rect width="64" height="64" rx="16" fill="#E8553D"/>
+  <path d="M14 18.5c6.2-2.4 12.2-2.1 18 1.6v27c-5.8-3.7-11.8-4-18-1.6v-27Z" fill="#FBF7EE" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 18.5c-6.2-2.4-12.2-2.1-18 1.6v27c5.8-3.7 11.8-4 18-1.6v-27Z" fill="#F2B33D" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 20.1v27" stroke="#151515" stroke-width="2.5"/>
+  <path d="M20 26.5c2.8-.8 5.4-.7 8 .5M20 33c2.8-.8 5.4-.7 8 .5M44 26.5c-2.8-.8-5.4-.7-8 .5M44 33c-2.8-.8-5.4-.7-8 .5" stroke="#151515" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
